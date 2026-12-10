@@ -21,11 +21,26 @@ const saveMsg = document.getElementById("save-msg");
 const savedListsEl = document.getElementById("saved-lists");
 
 const shoppingItems = [
-    { name: "Milk", qty: 1, unit: "gallon", checked: false },
-    { name: "Eggs", qty: 1, unit: "dozen", checked: false },
-    { name: "Bread", qty: 1, unit: "item(s)", checked: true },
-    { name: "Chicken breast", qty: 2, unit: "lb", checked: false },
-    { name: "Spinach", qty: 1, unit: "pack", checked: false }
+    { name: "2% milk", qty: 1, unit: "gallon", checked: true },
+    { name: "Large eggs", qty: 1, unit: "dozen", checked: true },
+    { name: "Whole wheat bread", qty: 1, unit: "bag", checked: true },
+    { name: "Boneless chicken breast", qty: 2, unit: "lb", checked: false },
+    { name: "Baby spinach", qty: 1, unit: "bag", checked: false },
+    { name: "Bananas", qty: 6, unit: "item(s)", checked: false },
+    { name: "Greek yogurt", qty: 32, unit: "oz", checked: false },
+    { name: "Orange juice", qty: 1, unit: "carton", checked: false },
+    { name: "Shredded cheddar", qty: 1, unit: "bag", checked: false },
+    { name: "Ground beef (85% lean)", qty: 1, unit: "lb", checked: false },
+    { name: "Roma tomatoes", qty: 4, unit: "item(s)", checked: false },
+    { name: "Yellow onions", qty: 3, unit: "item(s)", checked: false },
+    { name: "Garlic", qty: 1, unit: "item(s)", checked: false },
+    { name: "Olive oil", qty: 1, unit: "bottle", checked: false },
+    { name: "Spaghetti", qty: 1, unit: "box", checked: false },
+    { name: "Marinara sauce", qty: 1, unit: "jar", checked: false },
+    { name: "Black beans", qty: 2, unit: "can", checked: false },
+    { name: "Unsalted butter", qty: 1, unit: "pack", checked: false },
+    { name: "Strawberries", qty: 1, unit: "lb", checked: false },
+    { name: "Paper towels", qty: 1, unit: "pack", checked: false }
 ];
 
 const householdMembers = ["Shared", "Me", "Alex", "Jordan", "Priya"];
@@ -36,18 +51,19 @@ const savedLists = [
         items: [
             { name: "Milk", qty: 1, unit: "gallon" },
             { name: "Eggs", qty: 1, unit: "dozen" },
-            { name: "Bread", qty: 1, unit: "item(s)" },
+            { name: "Bread", qty: 1, unit: "bag" },
             { name: "Bananas", qty: 6, unit: "item(s)" },
             { name: "Chicken breast", qty: 2, unit: "lb" },
             { name: "Greek yogurt", qty: 4, unit: "item(s)" },
-            { name: "Cereal", qty: 1, unit: "item(s)" }
+            { name: "Cereal", qty: 1, unit: "box" },
+            { name: "Orange juice", qty: 1, unit: "carton" }
         ]
     },
     {
         name: "Board game night",
         items: [
             { name: "Tortilla chips", qty: 2, unit: "pack" },
-            { name: "Salsa", qty: 1, unit: "item(s)" },
+            { name: "Salsa", qty: 1, unit: "jar" },
             { name: "Soda", qty: 2, unit: "pack" },
             { name: "Frozen pizza", qty: 3, unit: "item(s)" }
         ]
@@ -84,7 +100,7 @@ function todayValue() {
     return toDateValue(new Date());
 }
 
-function suggestedExpiration(name) {
+function shelfLife(name) {
     const key = name.toLowerCase();
     let days = 7;
     for (const word in shelfLifeDays) {
@@ -93,9 +109,7 @@ function suggestedExpiration(name) {
             break;
         }
     }
-    const date = new Date();
-    date.setDate(date.getDate() + days);
-    return toDateValue(date);
+    return days;
 }
 
 function makeEl(tag, className, text) {
@@ -240,9 +254,10 @@ function renderPutAway(bought) {
         const dateInput = document.createElement("input");
         dateInput.type = "date";
         dateInput.className = "putaway-date";
-        dateInput.value = suggestedExpiration(item.name);
+        dateInput.value = "";
         dateInput.min = todayValue();
-        dateField.append(makeEl("span", "", "Expires (optional)"), dateInput);
+        const hint = makeEl("span", "putaway-hint", "Usually lasts about " + shelfLife(item.name) + " days");
+        dateField.append(makeEl("span", "", "Expires (optional)"), dateInput, hint);
 
         const ownerField = makeEl("label", "putaway-field");
         const ownerSelect = document.createElement("select");
@@ -374,9 +389,12 @@ function renderSavedLists() {
         const li = makeEl("li", "saved-card");
         li.dataset.index = index;
 
-        const names = list.items.map(function (i) { return i.name; });
-        let preview = names.slice(0, 3).join(", ");
-        if (names.length > 3) preview += ", +" + (names.length - 3) + " more";
+        const preview = makeEl("ul", "saved-preview");
+        list.items.forEach(function (i) {
+            const row = makeEl("li");
+            row.append(makeEl("span", "name", i.name), makeEl("span", "qty", i.qty + " " + i.unit));
+            preview.appendChild(row);
+        });
 
         const actions = makeEl("div", "saved-actions");
         const useBtn = makeEl("button", "shop-primary", "Add to my list");
@@ -388,8 +406,8 @@ function renderSavedLists() {
         actions.append(useBtn, deleteBtn);
 
         li.append(
-            makeEl("h3", "", list.name),
-            makeEl("p", "saved-preview", plural(list.items.length, "item") + ": " + preview),
+            makeEl("h3", "", list.name + " (" + plural(list.items.length, "item") + ")"),
+            preview,
             actions
         );
         savedListsEl.appendChild(li);

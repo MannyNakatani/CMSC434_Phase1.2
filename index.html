@@ -17,7 +17,10 @@
             <div class="tab-page" id="tab6">
 
                 <div id="shop-main" class="shop-view">
-                    <h1>Shopping List</h1>
+                    <div class="shop-header">
+                        <h1>Shopping List</h1>
+                        <button type="button" id="shop-saved-btn" class="shop-secondary">Saved lists</button>
+                    </div>
                     <p id="shop-count"></p>
                     <div id="shop-notice" role="status" hidden></div>
 
@@ -32,6 +35,12 @@
                                 <option>oz</option>
                                 <option>pack</option>
                                 <option>dozen</option>
+                                <option>bottle</option>
+                                <option>carton</option>
+                                <option>bag</option>
+                                <option>box</option>
+                                <option>can</option>
+                                <option>jar</option>
                             </select>
                             <button type="submit">Add</button>
                         </div>
@@ -42,7 +51,6 @@
 
                     <div class="shop-actions">
                         <button type="button" id="shop-done-btn" class="shop-primary">Done shopping</button>
-                        <button type="button" id="shop-saved-btn" class="shop-secondary">Saved lists</button>
                     </div>
                 </div>
 

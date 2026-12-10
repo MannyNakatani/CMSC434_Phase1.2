@@ -1,6 +1,19 @@
+#tab6 .shop-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    justify-content: space-between;
+}
+
+#tab6 .shop-header .shop-secondary {
+    height: 44px;
+    font-size: 18px;
+}
+
 #tab6 #shop-count {
     margin: 0 0 12px;
-    color: #555;
+    color: #333;
+    font-size: 18px;
 }
 
 #tab6 #shop-form {
@@ -12,9 +25,9 @@
 
 #tab6 #shop-form input,
 #tab6 #shop-form select {
-    height: 40px;
+    height: 44px;
     padding: 0 8px;
-    font-size: 16px;
+    font-size: 18px;
     border: 1px solid #888;
 }
 
@@ -27,9 +40,9 @@
 #tab6 #shop-unit { flex: 1; }
 
 #tab6 #shop-form button {
-    height: 40px;
+    height: 44px;
     padding: 0 16px;
-    font-size: 16px;
+    font-size: 18px;
     border: 2px solid #000;
     background: #ddd;
     cursor: pointer;
@@ -38,47 +51,58 @@
 #tab6 #shop-error {
     margin: 0;
     min-height: 18px;
-    font-size: 14px;
+    font-size: 16px;
     color: #c00;
 }
 
 #tab6 #shop-list {
+    height: 597px;
+    overflow-y: auto;
     list-style: none;
     margin: 0;
     padding: 0;
+    border: 1px solid #767676;
+    background: #fff;
 }
 
 #tab6 #shop-list li {
     position: relative;
-    padding: 10px 52px 10px 36px;
-    font-size: 18px;
-    background: #eee;
+    font-size: 20px;
+    background: #fff;
     cursor: pointer;
     user-select: none;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    box-sizing: border-box;
+    padding: 0 56px 0 40px;
+    color: #111;
+    border-bottom: 1px solid #767676;
 }
 
-#tab6 #shop-list li:nth-child(odd) { background: #f6f6f6; }
-#tab6 #shop-list li:hover { background: #ddd; }
+#tab6 #shop-list li:hover { background: #e8e8e8; }
+#tab6 #shop-list .name { flex: 1;}
 
 #tab6 #shop-list .qty {
-    display: block;
-    font-size: 14px;
-    color: #555;
+    font-size: 18px;
+    color: #333;
+    white-space: nowrap;
 }
 
 #tab6 #shop-list li.checked {
-    background: #888;
+    background: #4a4a4a;
     color: #fff;
 }
 
 #tab6 #shop-list li.checked .name { text-decoration: line-through; }
-#tab6 #shop-list li.checked .qty { color: #eee; }
+#tab6 #shop-list li.checked .qty { color: #fff; }
 
 #tab6 #shop-list li.checked::before {
     content: "";
     position: absolute;
-    left: 14px;
-    top: 16px;
+    left: 16px;
+    top: 15px;
     width: 6px;
     height: 12px;
     border: solid #fff;
@@ -91,10 +115,11 @@
     right: 0;
     top: 0;
     height: 100%;
-    padding: 0 18px;
+    width: 48px;
+    justify-content: center;
     display: flex;
     align-items: center;
-    font-size: 22px;
+    font-size: 26px;
 }
 
 #tab6 #shop-list .close:hover {
@@ -140,27 +165,27 @@
     display: flex;
     flex-direction: column;
     gap: 8px;
-    margin-top: 16px;
+    margin-top: 12px;
 }
 
 #tab6 .shop-primary,
 #tab6 .shop-secondary {
-    height: 44px;
+    height: 48px;
     padding: 0 16px;
-    font-size: 16px;
+    font-size: 18px;
     border: 2px solid #000;
     cursor: pointer;
 }
 
 #tab6 .shop-primary { background: #222; color: #fff; }
 #tab6 .shop-primary:hover { background: #444; }
-#tab6 .shop-secondary { background: #ddd; color: #000; }
+#tab6 .shop-secondary { background: #fff; color: #000; }
 #tab6 .shop-secondary:hover { background: #ccc; }
 
 #tab6 .shop-back {
     margin: 4px 0 0;
     padding: 6px 0;
-    font-size: 16px;
+    font-size: 18px;
     background: none;
     border: none;
     color: #1a4fa0;
@@ -169,14 +194,14 @@
 
 #tab6 .shop-help {
     margin: 0 0 12px;
-    font-size: 16px;
+    font-size: 18px;
     color: #444;
 }
 
 #tab6 .shop-msg {
     min-height: 18px;
     margin: 6px 0;
-    font-size: 15px;
+    font-size: 16px;
 }
 
 #tab6 .shop-msg.error { color: #c00; }
@@ -190,8 +215,8 @@
 
 #tab6 .putaway-item {
     padding: 10px 12px;
-    background: #f6f6f6;
-    border-bottom: 1px solid #ddd;
+    background: #fff;
+    border-bottom: 1px solid #767676;
 }
 
 #tab6 .putaway-item.has-error {
@@ -199,8 +224,8 @@
     border-left: 4px solid #c00;
 }
 
-#tab6 .putaway-title .name { font-size: 18px; font-weight: bold; }
-#tab6 .putaway-title .qty { margin-left: 8px; font-size: 14px; color: #555; }
+#tab6 .putaway-title .name { font-size: 20px; font-weight: bold; }
+#tab6 .putaway-title .qty { margin-left: 8px; font-size: 18px; color: #333; }
 
 #tab6 .putaway-fields {
     display: flex;
@@ -213,23 +238,28 @@
     display: flex;
     flex-direction: column;
     gap: 2px;
-    font-size: 14px;
-    color: #444;
+    font-size: 16px;
+    color: #333;
+}
+
+#tab6 .putaway-hint {
+    font-size: 16px;
+    color: #333;
 }
 
 #tab6 .putaway-field input,
 #tab6 .putaway-field select {
-    height: 40px;
+    height: 44px;
     padding: 0 8px;
-    font-size: 16px;
-    border: 1px solid #888;
+    font-size: 18px;
+    border: 1px solid #767676;
     background: #fff;
 }
 
 #tab6 #putaway-leftover {
     margin: 12px 0 4px;
-    font-size: 15px;
-    color: #444;
+    font-size: 16px;
+    color: #333;
 }
 
 #tab6 #putaway-confirm { width: 100%; }
@@ -242,7 +272,7 @@
     background: #f6f6f6;
 }
 
-#tab6 #save-form label { font-size: 16px; }
+#tab6 #save-form label { font-size: 18px; }
 
 #tab6 #save-form input {
     flex: 1;
@@ -276,23 +306,39 @@
     margin-bottom: 10px;
     padding: 12px;
     background: #fff;
-    border: 1px solid #ccc;
+    border: 1px solid #767676;
 }
 
-#tab6 .saved-card h3 { margin: 0 0 4px; font-size: 18px; }
+#tab6 .saved-card h3 { margin: 0 0 6px; font-size: 20px; }
 
 #tab6 .saved-preview {
+    list-style: none;
     margin: 0 0 10px;
-    font-size: 15px;
-    color: #555;
+    color: #222;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 20px;
+    font-size: 16px;
 }
+
+#tab6 .saved-preview li {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 3px 0;
+    border-bottom: 1px solid #ccc;
+}
+
+#tab6 .saved-preview .qty { color: #333; white-space: nowrap; }
 
 #tab6 .saved-actions {
     display: flex;
+    justify-content: flex-end;
     gap: 8px;
 }
 
-#tab6 .saved-actions .shop-primary { flex: 1; }
+#tab6 .saved-actions .shop-primary { height: 44px; font-size: 16px; }
 
 #tab6 .saved-delete {
     height: 44px;
