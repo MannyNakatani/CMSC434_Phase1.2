@@ -21,31 +21,103 @@
 
 #fridge #fridge-list .name {
     flex: 1;
+    font-size: 20px;
+}
+
+#fridge #fridge-list .item-details {
+    font-size: 16px;
+    color: #444;
+}
+
+#fridge #fridge-list li:hover .item-details {
+    color: #fff;
 }
 
 #fridge #fridge-list li {
+    box-sizing: border-box;
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 12px;
+    min-height: 48px;
+    padding: 6px 10px;
     position: relative;
     font-size: 18px;
-    background: #eee;
+    color: #171717;
+    background: #fff;
+    border: 1px solid #333;
     cursor: pointer;
     user-select: none;
 }
 
-#fridge #fridge-list li:nth-child(odd) { background: #f6f6f6; }
-#fridge #fridge-list li:hover { background: #ddd; }
+#fridge #fridge-list li:hover { background: #000; }
 
 #fridge #fridge-list .qty {
     display: block;
-    font-size: 14px;
-    color: #555;
+    font-size: 18px;
+    color: #333;
 }
 
 #fridge #fridge-list .minus-btn, #fridge #fridge-list .plus-btn, #fridge #fridge-list .delete-btn {
     background-color: lightgray;
     border-radius: 5px;
     cursor: pointer;
+    min-width: 35px;
+    min-height: 35px;
+    font-size: larger;
+}
+
+#fridge #fridge-form {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+#fridge #fridge-form input,
+#fridge #fridge-form select {
+    height: 40px;
+    padding: 0 8px;
+    font-size: 16px;
+    border: 1px solid #888;
+}
+
+#fridge .fridge-row {
+    display: flex;
+    gap: 6px;
+}
+
+#fridge #fridge-qty { width: 64px; }
+#fridge #fridge-unit { flex: 1; }
+
+#fridge #fridge-form button {
+    height: 40px;
+    padding: 0 16px;
+    font-size: 16px;
+    border: 2px solid #000;
+    background: #ddd;
+    cursor: pointer;
+}
+
+#fridge #fridge-error {
+    margin: 0;
+    min-height: 18px;
+    font-size: 14px;
+    color: #c00;
+}
+
+#fridge-location-switch {
+    display: flex;
+    gap: 8px;
+    margin: 8px 0;
+}
+
+#fridge-location-switch button {
+    min-height: 44px;
+    padding: 0 12px;
+}
+
+#fridge-location-switch button[aria-pressed="true"] {
+    background: #333;
+    color: #fff;
+    font-weight: bold;
 }

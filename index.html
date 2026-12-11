@@ -77,8 +77,31 @@
             </div>
 
             <div class="tab-page" id="fridge">
-                <h1>Fridge</h1>
-
+                <h1>Inventory</h1>
+                <div id="fridge-location-switch" role="group" aria-label="Show items in">
+                    <button type="button" data-location="fridge" aria-pressed="true">Fridge</button>
+                    <button type="button" data-location="pantry" aria-pressed="false">Pantry</button>
+                </div>
+                    <form id="fridge-form" autocomplete="off" novalidate>
+                        <input type="text" id="fridge-name" placeholder="Add an item (e.g. milk)" aria-label="Item name">
+                        <div class="fridge-row">
+                            <input type="number" id="fridge-qty" value="1" min="1" aria-label="Quantity">
+                            <select id="fridge-unit" aria-label="Unit">
+                                <option>item(s)</option>
+                                <option>gallon</option>
+                                <option>lb</option>
+                                <option>oz</option>
+                                <option>pack</option>
+                                <option>dozen</option>
+                            </select>
+                            <select id="fridge-location" aria-label="Store in">
+                                <option value="fridge">Fridge</option>
+                                <option value="pantry">Pantry</option>
+                            </select>
+                            <button type="submit">Add</button>
+                        </div>
+                        <p id="fridge-error"></p>
+                    </form>
                 <div id="fridge-search">
                     <input type="search" id="fridge-query" placeholder="Search for an item" aria-label="Search for an item">
                 </div>

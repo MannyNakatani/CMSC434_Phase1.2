@@ -1,21 +1,82 @@
 const fridgeCount = document.getElementById("fridge-count");
 const fridgeList = document.getElementById("fridge-list");
 const fridgeQuery = document.getElementById("fridge-query");
+const fridgeForm = document.getElementById("fridge-form");
+const fridgeName = document.getElementById("fridge-name");
+const fridgeQty = document.getElementById("fridge-qty");
+const fridgeUnit = document.getElementById("fridge-unit");
+const fridgeError = document.getElementById("fridge-error");
+const fridgeLocation = document.getElementById("fridge-location");
+const locationButtons = document.querySelectorAll("#fridge-location-switch button");
+let activeFridgeLocation = "fridge";
 
 const fridgeItems = [
-    { name: "Eggs", qty: 1, unit: "dozen"},
-    { name: "Bread", qty: 1, unit: "item(s)"}
+    { name: "Eggs", qty: 1, unit: "dozen", owner: "Dad's", expires: "2026-12-12" },
+    { name: "Ham", qty: 1, unit: "item(s)", owner: "Shared", expires: "2026-12-15" }
 ];
 
-function renderFridge(items = fridgeItems) {
-    fridgeList.innerHTML = "";
 
-    items.forEach(function(item) {
+const pantryItems = [
+    { name: "Bread", qty: 1, unit: "item(s)", owner: "Shared", expires: "2026-12-15" },
+    { name: "Croissants", qty: 3, unit: "item(s)", owner: "Mom's", expires: "2026-12-15" },
+    { name: "Bananas", qty: 3, unit: "item(s)", owner: "Mom's", expires: "2026-12-15" }
+
+
+];
+
+function getStorageItems() {
+    return activeFridgeLocation === "pantry" ? pantryItems : fridgeItems;
+}
+
+function showFridgeLocation(location) {
+    activeFridgeLocation = location;
+    fridgeLocation.value = location;
+
+    locationButtons.forEach(function (button) {
+        button.setAttribute("aria-pressed", String(button.dataset.location === location));
+    });
+
+    refreshFridge();
+}
+
+locationButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+        showFridgeLocation(button.dataset.location);
+    });
+});
+
+function renderFridge() {
+    const storedItems = getStorageItems();
+    const searchText = fridgeQuery.value.trim().toLowerCase();
+    const visibleItems = storedItems.filter(function (item) {
+        return item.name.toLowerCase().includes(searchText);
+    });
+
+    fridgeList.innerHTML = "";
+    visibleItems.forEach(function (item) {
         const li = document.createElement("li");
 
+        const itemInfo = document.createElement("div");
+        itemInfo.className = "name";
+
         const name = document.createElement("span");
-        name.className = "name";
         name.textContent = item.name;
+
+        let expiration = "No expiration date";
+        if (item.expires) {
+            const date = new Date(item.expires + "T00:00:00");
+            expiration = "Expires " + date.toLocaleDateString(undefined, {
+                month: "short",
+                day: "numeric",
+                year: "numeric"
+            });
+        }
+
+        const details = document.createElement("div");
+        details.className = "item-details";
+        details.textContent = (item.owner) + " · " + expiration;
+
+        itemInfo.append(name, details);
 
         const qty = document.createElement("span");
         qty.className = "qty";
@@ -66,7 +127,7 @@ function renderFridge(items = fridgeItems) {
             fridgeQuery.dispatchEvent(new Event("input"));
         });
 
-        li.appendChild(name);
+        li.appendChild(itemInfo);        
         li.appendChild(qty);
         li.appendChild(minusBtn);
         li.appendChild(plusBtn);
